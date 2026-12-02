@@ -11,6 +11,7 @@ folder.
 | Catalan | `ca.json` |
 | French | `fr.json` |
 | Polish | `pl.json` |
+| Brazilian Portuguese | `pt-BR.json` |
 | Spanish | `es.json` |
 | Turkish | `tr.json` |
 
