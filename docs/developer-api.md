@@ -44,7 +44,7 @@ because other people build against it too.
 
 ## All routes
 
-All 102 endpoints. **Auth** is what each one enforces: `user` means any signed-in account,
+All 103 endpoints. **Auth** is what each one enforces: `user` means any signed-in account,
 `anon` means no token at all. `tests/js/apidocs.js` checks this table against the code.
 
 | Route | Auth | Purpose |
@@ -56,6 +56,7 @@ All 102 endpoints. **Auth** is what each one enforces: `user` means any signed-i
 | `POST /plugins/profiles/update` | user | Change a profile. |
 | `POST /plugins/profiles/copy-rules` | user | Copy one profile's rules onto another. |
 | `POST /plugins/profiles/me` | user | A profile changes its own name and image. |
+| `POST /plugins/profiles/me/pin` | user | A profile changes its own PIN. |
 | `POST /plugins/profiles/delete` | user | Delete a profile and its account. |
 | `POST /plugins/profiles/switch` | user | Switch to a profile and get its token. |
 | `POST /plugins/profiles/verify-pin` | user | Check a PIN without switching. |
@@ -787,6 +788,26 @@ libraries, tags, limits, devices and theme are not read from this body, and a fi
 names one is ignored. A refused change, such as a name that is taken, changes nothing.
 
 Returns `200`. Errors as for `/update`.
+
+### `POST /plugins/profiles/me/pin`
+
+**Authorization:** signed-in user, and only a profile: a main account gets `403`.
+
+A profile changes its own PIN without the main PIN. It must give the current one.
+
+```json
+{ "currentPin": "1234", "newPin": "5678" }
+```
+
+There is no `profileId`: the caller is the profile. Only a PIN the profile already has can be
+changed. Adding or removing one is the main account's, through `/update`, which can also
+reset this one. Nothing else about the profile changes.
+
+Wrong guesses count against the same limits as `/switch` and `/verify-pin`. Devices another
+household opened the profile on with the old PIN are signed out.
+
+Returns `200`. `400 pin_wrong` for a wrong current PIN, `400 pin_format` for a new PIN that
+isn't 4 to 8 digits, `400` for a profile with no PIN, `429` after too many wrong tries.
 
 ### `POST /plugins/profiles/delete`
 

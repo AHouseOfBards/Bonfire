@@ -218,6 +218,7 @@ js/adminr2y34 Web/i18n/ca.json
 js/adminr2y34 Web/i18n/es.json
 js/adminr2y34 Web/i18n/fr.json
 js/adminr2y34 Web/i18n/pl.json
+js/adminr2y34 Web/i18n/pt-BR.json
 js/adminr2y34 Web/i18n/tr.json
 js/adminr2y34 Web/profilesDashboard.html
 js/adminr2y34 tests/js/_lib.js
@@ -294,6 +295,7 @@ js/adminthemes Web/i18n/ca.json
 js/adminthemes Web/i18n/es.json
 js/adminthemes Web/i18n/fr.json
 js/adminthemes Web/i18n/pl.json
+js/adminthemes Web/i18n/pt-BR.json
 js/adminthemes Web/i18n/tr.json
 js/adminthemes Web/profiles.js
 js/adminthemes Web/profilesDashboard.html
@@ -1311,6 +1313,7 @@ js/copylint Web/i18n/ca.json
 js/copylint Web/i18n/es.json
 js/copylint Web/i18n/fr.json
 js/copylint Web/i18n/pl.json
+js/copylint Web/i18n/pt-BR.json
 js/copylint Web/i18n/tr.json
 js/copylint Web/i18n/validate.js
 js/copylint Web/profiles.js
@@ -1449,6 +1452,7 @@ js/dashwarm Web/i18n/ca.json
 js/dashwarm Web/i18n/es.json
 js/dashwarm Web/i18n/fr.json
 js/dashwarm Web/i18n/pl.json
+js/dashwarm Web/i18n/pt-BR.json
 js/dashwarm Web/i18n/tr.json
 js/dashwarm Web/profilesDashboard.html
 js/dashwarm tests/js/_lib.js
@@ -1577,6 +1581,7 @@ js/emptystates Web/i18n/ca.json
 js/emptystates Web/i18n/es.json
 js/emptystates Web/i18n/fr.json
 js/emptystates Web/i18n/pl.json
+js/emptystates Web/i18n/pt-BR.json
 js/emptystates Web/i18n/tr.json
 js/emptystates Web/profiles.js
 js/emptystates Web/profilesDashboard.html
@@ -1642,6 +1647,7 @@ js/fonts Web/i18n/ca.json
 js/fonts Web/i18n/es.json
 js/fonts Web/i18n/fr.json
 js/fonts Web/i18n/pl.json
+js/fonts Web/i18n/pt-BR.json
 js/fonts Web/i18n/tr.json
 js/fonts Web/profiles.js
 js/fonts Web/themes/
@@ -1859,6 +1865,7 @@ js/hideprofiles Web/i18n/ca.json
 js/hideprofiles Web/i18n/es.json
 js/hideprofiles Web/i18n/fr.json
 js/hideprofiles Web/i18n/pl.json
+js/hideprofiles Web/i18n/pt-BR.json
 js/hideprofiles Web/i18n/tr.json
 js/hideprofiles Web/profiles.js
 js/hideprofiles Web/profilesDashboard.html
@@ -1908,6 +1915,7 @@ js/i18ntest Web/i18n/ca.json
 js/i18ntest Web/i18n/es.json
 js/i18ntest Web/i18n/fr.json
 js/i18ntest Web/i18n/pl.json
+js/i18ntest Web/i18n/pt-BR.json
 js/i18ntest Web/i18n/tr.json
 js/i18ntest Web/profiles.js
 js/i18ntest tests/js/_lib.js
@@ -1917,6 +1925,7 @@ js/imagequality Web/i18n/ca.json
 js/imagequality Web/i18n/es.json
 js/imagequality Web/i18n/fr.json
 js/imagequality Web/i18n/pl.json
+js/imagequality Web/i18n/pt-BR.json
 js/imagequality Web/i18n/tr.json
 js/imagequality Web/profiles.js
 js/imagequality Web/profilesDashboard.html
@@ -2005,6 +2014,7 @@ js/keptaccountdelete Web/i18n/ca.json
 js/keptaccountdelete Web/i18n/es.json
 js/keptaccountdelete Web/i18n/fr.json
 js/keptaccountdelete Web/i18n/pl.json
+js/keptaccountdelete Web/i18n/pt-BR.json
 js/keptaccountdelete Web/i18n/tr.json
 js/keptaccountdelete Web/profiles.js
 js/keptaccountdelete tests/js/_lib.js
@@ -2045,12 +2055,12 @@ js/lockoutmail Web/i18n/fr.json
 js/lockoutmail Web/i18n/pl.json
 js/lockoutmail Web/i18n/tr.json
 js/lockoutmail tests/js/lockoutmail.js
+js/logforge *
 js/logobacking *
 js/logobackphoto Web/profiles.js
 js/logobackphoto tests/js/_lib.js
 js/logobackphoto tests/js/logobackphoto.js
 js/logocorner *
-js/logforge *
 js/mainpin Web/profiles.js
 js/mainpin tests/js/_lib.js
 js/mainpin tests/js/mainpin.js
@@ -2430,6 +2440,7 @@ js/patternupload Web/i18n/ca.json
 js/patternupload Web/i18n/es.json
 js/patternupload Web/i18n/fr.json
 js/patternupload Web/i18n/pl.json
+js/patternupload Web/i18n/pt-BR.json
 js/patternupload Web/i18n/tr.json
 js/patternupload Web/profiles.js
 js/patternupload Web/profilesDashboard.html

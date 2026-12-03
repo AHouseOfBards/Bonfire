@@ -1260,6 +1260,13 @@
         'gate.manageHint': 'Choose a profile to edit.',
         'gate.ownProfile': 'Name and avatar',
         'ownProfile.title': 'Your name and avatar',
+        'ownProfile.pinLabel': 'Change your PIN',
+        'ownProfile.pinCurrent': 'Current PIN',
+        'ownProfile.pinNew': 'New PIN',
+        'ownProfile.pinConfirm': 'New PIN again',
+        'ownProfile.pinHint': 'Leave blank to keep your PIN.',
+        'ownProfile.pinCurrentMissing': 'Enter your current PIN.',
+        'ownProfile.pinMismatch': "The new PINs don't match.",
         'gate.addProfile': 'Add profile',
         'gate.yourBonfire': 'Your household',
         'gate.guest': 'Guest',
@@ -7174,8 +7181,19 @@
             })
                 .then(res => this.checked(res).ok ? res.json() : null)
                 .then(data => {
-                    const list = data && (data.requests || data.Requests);
-                    draw(Array.isArray(list) ? list : []);
+                    // Each request is read both ways too, not only the list (#51). The server
+                    // sends PascalCase; reading only the list both ways drew "undefined asked
+                    // for more time", and the answer went to limits/undefined/grant with 0
+                    // minutes left, so only Decline was offered and even that failed.
+                    const list = this._field(data, 'requests');
+                    const f = (r, k) => this._field(r, k);
+                    draw(Array.isArray(list) ? list.filter(Boolean).map(r => ({
+                        profileId: f(r, 'profileId'),
+                        profileName: f(r, 'profileName') || '',
+                        askedUtc: f(r, 'askedUtc'),
+                        timeZone: f(r, 'timeZone') || '',
+                        grantMinutesLeft: f(r, 'grantMinutesLeft')
+                    })) : []);
                 })
                 .catch(() => { /* nothing waiting is the safe reading */ });
         },
@@ -9571,6 +9589,16 @@
                                 ${this.renderColorPicker(profile.avatarColor)}
                                 <div class="jpf-form-hint" data-role="color-hint">${t('profileForm.colorHintNoPicture')}</div>
                             </div>
+                            ${profile.hasPin ? `
+                            <div class="jpf-form-group" id="self-pin-group">
+                                <label for="jpf-self-pin-current">${t('ownProfile.pinLabel')}</label>
+                                <!-- Each id written out: tests/js/pinmasks.js reads the markup for every PIN box and
+                                     fails one the stylesheet does not mask, and a templated id hid these from it. -->
+                                <input type="text" id="jpf-self-pin-current" maxlength="8" pattern="[0-9]*" inputmode="numeric" placeholder="${escapeHtml(t('ownProfile.pinCurrent'))}" aria-label="${escapeHtml(t('ownProfile.pinCurrent'))}" autocomplete="one-time-code" data-1p-ignore data-lpignore="true" data-bwignore data-protonpass-ignore="true" style="margin-bottom: 0.5em;" />
+                                <input type="text" id="jpf-self-pin-new" maxlength="8" pattern="[0-9]*" inputmode="numeric" placeholder="${escapeHtml(t('ownProfile.pinNew'))}" aria-label="${escapeHtml(t('ownProfile.pinNew'))}" autocomplete="one-time-code" data-1p-ignore data-lpignore="true" data-bwignore data-protonpass-ignore="true" style="margin-bottom: 0.5em;" />
+                                <input type="text" id="jpf-self-pin-confirm" maxlength="8" pattern="[0-9]*" inputmode="numeric" placeholder="${escapeHtml(t('ownProfile.pinConfirm'))}" aria-label="${escapeHtml(t('ownProfile.pinConfirm'))}" autocomplete="one-time-code" data-1p-ignore data-lpignore="true" data-bwignore data-protonpass-ignore="true" style="margin-bottom: 0.5em;" />
+                                <div class="jpf-form-hint">${t('ownProfile.pinHint')}</div>
+                            </div>` : ''}
                             <div id="self-error" class="jpf-form-error" role="alert" style="display:none;"></div>
                         </div>
                         <div class="bonfire-dialog-actions jpf-actions">
@@ -9631,17 +9659,39 @@
                         if (picked.thumb) body.profileImageThumb = picked.thumb;
                     }
 
-                    busy = true;
-                    showError('');
-                    fetch(ApiClient.getUrl('plugins/profiles/me'), {
+                    // A new PIN (issue #50): all three boxes are read only when one has something in
+                    // it. Checked here so a typo spends no guess; the server checks the same.
+                    // Whole ids, never built: tests/js/selectors.test.js reads each selector literal.
+                    const pinValue = (sel) => { const el = content.querySelector(sel); return el ? (el.value || '').trim() : ''; };
+                    const pins = {
+                        currentPin: pinValue('#jpf-self-pin-current'),
+                        newPin: pinValue('#jpf-self-pin-new'),
+                        confirm: pinValue('#jpf-self-pin-confirm')
+                    };
+                    const changePin = !!(pins.currentPin || pins.newPin || pins.confirm);
+                    if (changePin) {
+                        if (!/^\d*$/.test(pins.newPin)) { showError(t('profileForm.pinMustBeDigits')); return; }
+                        if (!/^\d{4,8}$/.test(pins.newPin)) { showError(t('profileForm.pinLengthCreate')); return; }
+                        if (pins.newPin !== pins.confirm) { showError(t('ownProfile.pinMismatch')); return; }
+                        if (!pins.currentPin) { showError(t('ownProfile.pinCurrentMissing')); return; }
+                    }
+
+                    const post = (path, payload) => fetch(ApiClient.getUrl(path), {
                         method: 'POST',
                         headers: this.jsonHeaders(token),
-                        body: JSON.stringify(body)
+                        body: JSON.stringify(payload)
                     })
                     .then(res => {
                         if (res.status === 401) { this.handleSessionExpired(); throw new Error(t('errors.couldNotSaveThat')); }
                         if (!res.ok) throw refusalError(res, t('errors.couldNotSaveThat'));
-                    })
+                    });
+
+                    busy = true;
+                    showError('');
+                    // The PIN first: a wrong current PIN is the likeliest refusal, and it should
+                    // leave the name and picture unsaved with the form still open.
+                    (changePin ? post('plugins/profiles/me/pin', { currentPin: pins.currentPin, newPin: pins.newPin }) : Promise.resolve())
+                    .then(() => post('plugins/profiles/me', body))
                     .then(() => {
                         // The header marker is rebuilt from the fresh list read below; the remembered one for the resumed profile is stale.
                         if (this._resumeState) this._resumeState.info = null;

@@ -9,6 +9,17 @@ See [docs/beta-channel.md](docs/beta-channel.md).
 
 ---
 
+## 2.1.2  — 2026-12-02
+
+**Fixed**
+
+- "undefined asked for more time" on the profile screen, and answering it from there failed. (#51)
+
+**Added**
+
+- A profile with a PIN can change it under **Name and avatar**, by entering the current one. (#50)
+- Brazilian Portuguese. (#53)
+
 ## 2.1.1  — 2026-11-19
 
 **Fixed**
