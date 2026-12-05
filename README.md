@@ -21,8 +21,8 @@ Works with Jellyfin 10.11 and 12.0. Part of [Campground](https://github.com/AHou
 - **Avatars.** Thirty built in, plus any images you upload for the whole server.
 - **Themes.** Thirteen looks for Bonfire's screens, including high contrast and two that match
   Jellyfin's own light and dark themes. Each profile can have its own.
-- **Seven languages.** English, Brazilian Portuguese, Catalan, French, Polish, Spanish and
-  Turkish, following the language set in Jellyfin. [Add yours](Web/i18n/README.md).
+- **Eight languages.** English, Brazilian Portuguese, Catalan, French, German, Polish, Spanish
+  and Turkish, following the language set in Jellyfin. [Add yours](Web/i18n/README.md).
 
 ## Install
 
