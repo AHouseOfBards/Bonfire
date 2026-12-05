@@ -10,6 +10,7 @@ folder.
 | English | built in |
 | Catalan | `ca.json` |
 | French | `fr.json` |
+| German | `de.json` |
 | Polish | `pl.json` |
 | Brazilian Portuguese | `pt-BR.json` |
 | Spanish | `es.json` |
