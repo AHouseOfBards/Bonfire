@@ -215,6 +215,7 @@ js/adminpolish tests/js/_lib.js
 js/adminpolish tests/js/adminpolish.js
 js/adminr2y34 Web/i18n/
 js/adminr2y34 Web/i18n/ca.json
+js/adminr2y34 Web/i18n/de.json
 js/adminr2y34 Web/i18n/es.json
 js/adminr2y34 Web/i18n/fr.json
 js/adminr2y34 Web/i18n/pl.json
@@ -292,6 +293,7 @@ js/adminthemes Controllers/ErrorCodes.cs
 js/adminthemes Controllers/ProfilesController.ThemeEditor.cs
 js/adminthemes Web/i18n/
 js/adminthemes Web/i18n/ca.json
+js/adminthemes Web/i18n/de.json
 js/adminthemes Web/i18n/es.json
 js/adminthemes Web/i18n/fr.json
 js/adminthemes Web/i18n/pl.json
@@ -1310,6 +1312,7 @@ js/copylint Models/ViewingRequests.cs
 js/copylint Web/
 js/copylint Web/i18n/
 js/copylint Web/i18n/ca.json
+js/copylint Web/i18n/de.json
 js/copylint Web/i18n/es.json
 js/copylint Web/i18n/fr.json
 js/copylint Web/i18n/pl.json
@@ -1449,6 +1452,7 @@ js/dashround3 Web/profilesDashboard.html
 js/dashround3 tests/js/dashround3.js
 js/dashwarm Web/i18n/
 js/dashwarm Web/i18n/ca.json
+js/dashwarm Web/i18n/de.json
 js/dashwarm Web/i18n/es.json
 js/dashwarm Web/i18n/fr.json
 js/dashwarm Web/i18n/pl.json
@@ -1578,6 +1582,7 @@ js/driftname tests/js/driftname.js
 js/editform *
 js/emptystates Web/i18n/
 js/emptystates Web/i18n/ca.json
+js/emptystates Web/i18n/de.json
 js/emptystates Web/i18n/es.json
 js/emptystates Web/i18n/fr.json
 js/emptystates Web/i18n/pl.json
@@ -1644,6 +1649,7 @@ js/focustrap tests/js/focustrap.js
 js/fonts Jellyfin.Profiles.csproj
 js/fonts Web/i18n/
 js/fonts Web/i18n/ca.json
+js/fonts Web/i18n/de.json
 js/fonts Web/i18n/es.json
 js/fonts Web/i18n/fr.json
 js/fonts Web/i18n/pl.json
@@ -1862,6 +1868,7 @@ js/hiddenretry tests/js/_lib.js
 js/hiddenretry tests/js/hiddenretry.js
 js/hideprofiles Web/i18n/
 js/hideprofiles Web/i18n/ca.json
+js/hideprofiles Web/i18n/de.json
 js/hideprofiles Web/i18n/es.json
 js/hideprofiles Web/i18n/fr.json
 js/hideprofiles Web/i18n/pl.json
@@ -1912,6 +1919,7 @@ js/householdscreens tests/js/householdscreens.js
 js/i18ntest Web/i18n
 js/i18ntest Web/i18n/
 js/i18ntest Web/i18n/ca.json
+js/i18ntest Web/i18n/de.json
 js/i18ntest Web/i18n/es.json
 js/i18ntest Web/i18n/fr.json
 js/i18ntest Web/i18n/pl.json
@@ -1922,6 +1930,7 @@ js/i18ntest tests/js/_lib.js
 js/i18ntest tests/js/i18ntest.js
 js/imagequality Web/i18n/
 js/imagequality Web/i18n/ca.json
+js/imagequality Web/i18n/de.json
 js/imagequality Web/i18n/es.json
 js/imagequality Web/i18n/fr.json
 js/imagequality Web/i18n/pl.json
@@ -2011,6 +2020,7 @@ js/jsbaseline tests/js/jsbaseline.js
 js/keptaccountdelete Controllers/ProfilesController.cs
 js/keptaccountdelete Web/i18n/
 js/keptaccountdelete Web/i18n/ca.json
+js/keptaccountdelete Web/i18n/de.json
 js/keptaccountdelete Web/i18n/es.json
 js/keptaccountdelete Web/i18n/fr.json
 js/keptaccountdelete Web/i18n/pl.json
@@ -2437,6 +2447,7 @@ js/panicshortcutgate tests/js/panicshortcutgate.js
 js/patternlayout Web/themes/moonfin.json
 js/patternupload Web/i18n/
 js/patternupload Web/i18n/ca.json
+js/patternupload Web/i18n/de.json
 js/patternupload Web/i18n/es.json
 js/patternupload Web/i18n/fr.json
 js/patternupload Web/i18n/pl.json
