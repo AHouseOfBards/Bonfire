@@ -9,6 +9,12 @@ See [docs/beta-channel.md](docs/beta-channel.md).
 
 ---
 
+## 2.1.3  — 2026-12-08
+
+**Added**
+
+- German. (#54)
+
 ## 2.1.2  — 2026-12-02
 
 **Fixed**
