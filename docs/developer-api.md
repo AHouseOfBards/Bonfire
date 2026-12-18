@@ -374,6 +374,11 @@ Invalid PIN code.
 | `email_invalid`, `email_missing` | The address isn't valid, or there's none confirmed. |
 | `code_expired`, `code_missing` | The email code has expired, or none was sent. |
 | `email_send_failed` | The mail server refused the message. |
+| `mail_timeout`, `mail_unreachable` | The test email: the mail server didn't answer in time, or couldn't be reached. |
+| `mail_login` | The test email: the mail server didn't accept the username or password. |
+| `mail_starttls_required`, `mail_no_starttls`, `mail_tls_failed` | The test email: the server wants STARTTLS, doesn't offer it, or the secure connection failed. |
+| `mail_recipient_refused` | The test email: the mail server refused the address it was sent to. |
+| `mail_canceled` | The test email: the request was canceled before it was sent. |
 | `credentials_wrong` | The username or password for the account being added is wrong. |
 | `admin_must_add` | Retired, never sent. An account that signs in through LDAP, SSO or similar gets `credentials_wrong`, so a username cannot be probed. |
 | `not_linkable` | That account can't be added: it's the caller's own, or it's a profile. |

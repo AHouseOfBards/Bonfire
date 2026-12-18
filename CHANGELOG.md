@@ -9,6 +9,12 @@ See [docs/beta-channel.md](docs/beta-channel.md).
 
 ---
 
+## 2.1.4  — 2026-12-18
+
+**Fixed**
+
+- A failed test email said "Couldn't save it." instead of why it failed. (#56)
+
 ## 2.1.3  — 2026-12-08
 
 **Added**
