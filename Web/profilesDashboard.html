@@ -2567,6 +2567,14 @@
                 'admin.err.emailInvalid': 'Enter a valid email address.',
                 'admin.err.emailUnavailable': 'Set up email and send a test first.',
                 'admin.err.emailFailed': 'The email couldn\'t be sent. Check the settings and try again.',
+                'admin.err.mailTimeout': 'The mail server didn\'t answer in time. Check the server and port.',
+                'admin.err.mailUnreachable': 'Couldn\'t reach the mail server. Check the server and port.',
+                'admin.err.mailLogin': 'The mail server didn\'t accept the username or password. Some providers need an app password.',
+                'admin.err.mailStartTlsRequired': 'The mail server wants an encrypted connection. Choose STARTTLS.',
+                'admin.err.mailNoStartTls': 'The mail server doesn\'t offer STARTTLS. Choose no encryption only for a relay you trust.',
+                'admin.err.mailTlsFailed': 'The secure connection failed. Check the port: 587 for STARTTLS.',
+                'admin.err.mailRecipient': 'The mail server refused that address.',
+                'admin.err.mailCanceled': 'The test was canceled before the email was sent. Try again.',
                 'admin.err.nameInvalid': 'Use letters, numbers and spaces, and keep the name short.',
                 'admin.err.nameTaken': 'That name is taken. Choose another.',
                 'admin.err.passwordRequired': 'Enter a password for the new account.',
@@ -4446,6 +4454,11 @@
                 maintenance_invalid: 'admin.err.maintenance',
                 email_settings_invalid: 'admin.err.emailSettings', email_invalid: 'admin.err.emailInvalid',
                 email_unavailable: 'admin.err.emailUnavailable', email_send_failed: 'admin.err.emailFailed',
+                // A failed test email (#56), one per Mailer.Describe sentence.
+                mail_timeout: 'admin.err.mailTimeout', mail_unreachable: 'admin.err.mailUnreachable',
+                mail_login: 'admin.err.mailLogin', mail_starttls_required: 'admin.err.mailStartTlsRequired',
+                mail_no_starttls: 'admin.err.mailNoStartTls', mail_tls_failed: 'admin.err.mailTlsFailed',
+                mail_recipient_refused: 'admin.err.mailRecipient', mail_canceled: 'admin.err.mailCanceled',
                 name_invalid: 'admin.err.nameInvalid', name_taken: 'admin.err.nameTaken',
                 password_required: 'admin.err.passwordRequired', main_account_protected: 'admin.err.mainProtected',
                 user_not_found: 'admin.err.userGone', profile_not_found: 'admin.err.profileGone',
@@ -8859,7 +8872,9 @@
                         renderEmail(page, s || {});
                         showEmailResult(page, t('admin.email.testSent', { to: to }), true);
                     }, function (err) {
-                        errorText(err, t('admin.saveFailed')).then(function (m) {
+                        // The settings saved a step ago; this is the send. "Couldn't save it." here
+                        // was every failed test's message until 2.1.4 (#56).
+                        errorText(err, t('admin.err.emailFailed')).then(function (m) {
                             showEmailResult(page, m, false);
                             setStatus(page, 'email', [{ level: 'warn', text: t('admin.status.emailFailed', { reason: m }),
                                                        tab: 'setup', anchor: 'jpfEmail', fix: t('admin.status.sendTest') }]);
